@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>항구 경찰서 기록실 — 코스탈 웨스트</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-wall: #151311;
+      --bg-wall-lit: #2c2721;
+      --paper-cream: #f2ece0;
+      --paper-memo: #efe4c8;
+      --paper-carbon: #221f1c;
+      --ink: #1e1b18;
+      --ink-muted: #574e44;
+      --amber: #e8c782;
+      --vermilion: #9e3528;
+      --line-dark: rgba(214, 198, 170, 0.14);
+      --line-paper: rgba(110, 96, 76, 0.34);
+      --font-serif: "Noto Serif KR", Georgia, serif;
+      --font-sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: var(--font-sans); background: var(--bg-wall); color: #ebe6dc; }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg-wall);
+      background-image:
+        radial-gradient(rgba(235, 218, 185, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(0, 0, 0, 0.35) 1px, transparent 0);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      line-height: 1.65;
+      transition: background-color 0.4s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.lit {
+      background-color: var(--bg-wall-lit);
+      background-image:
+        radial-gradient(rgba(246, 232, 204, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(0, 0, 0, 0.18) 1px, transparent 0);
+    }
+
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid #d4ab63; outline-offset: 2px; }
+
+    /* Headlight Beam Overlay */
+    #beam-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .beam-static-1 {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 68% 58% at 18% 8%, rgba(248,204,128,0.22) 0%, rgba(214,158,76,0.08) 42%, transparent 74%);
+    }
+    .beam-static-2 {
+      position: absolute; left: -96px; top: -80px; width: 95vw; height: 90vh;
+      transform-origin: top left; transform: rotate(12deg); opacity: 0.65;
+      background: conic-gradient(from 112deg at 4% 4%, transparent 0deg, rgba(250,214,146,0.12) 14deg, rgba(244,194,112,0.05) 30deg, transparent 48deg);
+    }
+    .beam-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 95% 88% at 24% 18%, transparent 38%, rgba(8,7,6,0.42) 100%);
+    }
+    .beam-office {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255,240,206,0.14) 0%, transparent 70%);
+    }
+    .dust {
+      position: absolute; border-radius: 9999px; background: rgba(254, 243, 199, 0.58);
+      animation: dust-drift 11s ease-in-out infinite;
+    }
+    @keyframes dust-drift {
+      0%, 100% { transform: translate3d(0,0,0); opacity: 0.22; }
+      50% { transform: translate3d(18px,-12px,0); opacity: 0.45; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dust { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Typography helpers */
+    .serif { font-family: var(--font-serif); }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* Archival paper cards */
+    .paper-cream {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,252,245,0.68) 0%, rgba(226,214,192,0.28) 100%), var(--paper-cream);
+      color: var(--ink);
+      box-shadow: 0 1px 1px rgba(0,0,0,0.18), 0 12px 28px -8px rgba(0,0,0,0.48);
+    }
+    .paper-memo {
+      position: relative;
+      background-color: var(--paper-memo);
+      background-image: repeating-linear-gradient(to bottom, transparent, transparent 27px, rgba(92,78,56,0.12) 28px);
+      color: #26201a;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.16), 0 10px 22px -6px rgba(0,0,0,0.42);
+    }
+    .paper-carbon {
+      position: relative;
+      background: linear-gradient(180deg, rgba(44,39,34,0.88) 0%, rgba(26,23,20,0.96) 100%), var(--paper-carbon);
+      color: #e8e0d2;
+      border: 1px solid rgba(98, 88, 76, 0.7);
+      box-shadow: 0 1px 1px rgba(0,0,0,0.35), 0 14px 32px -8px rgba(0,0,0,0.65);
+    }
+
+    .pin-brass, .pin-silver {
+      position: absolute; width: 11px; height: 11px; border-radius: 9999px; top: 12px;
+      box-shadow: 0 2px 3px rgba(0,0,0,0.55), inset 0 1px 1px rgba(255,250,235,0.45);
+    }
+    .pin-brass { background: radial-gradient(circle at 35% 30%, #f0d79c 0%, #c09348 55%, #6e501f 100%); }
+    .pin-silver { background: radial-gradient(circle at 35% 30%, #e4e1dc 0%, #9b958c 60%, #4e4a44 100%); }
+    .pin-center { left: 50%; transform: translateX(-50%); }
+    .pin-left { left: 20px; }
+    .pin-right { right: 20px; }
+
+    .stamp {
+      display: inline-block; padding: 2px 8px; font-family: var(--font-mono); font-size: 11px;
+      border: 1.5px solid rgba(158, 53, 40, 0.72); color: rgba(158, 53, 40, 0.9);
+      transform: rotate(-5deg); letter-spacing: 0.06em; font-weight: 500;
+    }
+    .stamp-dark {
+      display: inline-block; padding: 2px 8px; font-family: var(--font-mono); font-size: 11px;
+      border: 1.5px solid rgba(212, 171, 99, 0.72); color: rgba(224, 189, 122, 0.9);
+      transform: rotate(-4deg); letter-spacing: 0.06em;
+    }
+    .coffee-ring {
+      position: absolute; right: -16px; bottom: -20px; width: 78px; height: 78px; border-radius: 9999px;
+      border: 2px solid rgba(122,84,48,0.14);
+      box-shadow: inset 0 0 8px rgba(122,84,48,0.08);
+      pointer-events: none;
+    }
+
+    /* Archival photo plate */
+    .photo-plate {
+      position: relative;
+      background: #1a1714;
+      border: 1px solid rgba(120, 108, 92, 0.55);
+      padding: 8px;
+      box-shadow: 0 14px 30px -10px rgba(0,0,0,0.55);
+    }
+    .photo-plate::before, .photo-plate::after {
+      content: ""; position: absolute; top: -9px; width: 48px; height: 18px;
+      background: rgba(226,211,174,0.65); border-top: 1px solid rgba(255,250,235,0.3);
+      border-bottom: 1px solid rgba(110,92,62,0.25); pointer-events: none; z-index: 2;
+    }
+    .photo-plate::before { left: 20px; transform: rotate(-5deg); }
+    .photo-plate::after { right: 24px; transform: rotate(4deg); }
+    .photo-caption { margin-top: 10px; font-family: var(--font-serif); font-size: 12px; color: #a8a095; line-height: 1.6; }
+
+    /* Layout */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      border-bottom: 1px solid rgba(120, 108, 92, 0.35);
+      background: rgba(21, 19, 17, 0.92); backdrop-filter: blur(6px);
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 0; }
+    .brand { font-family: var(--font-serif); font-size: 18px; font-weight: 700; white-space: nowrap; }
+    nav { display: flex; align-items: center; gap: 22px; font-size: 14px; color: #d6cfc2; }
+    nav a { white-space: nowrap; transition: color 0.15s; }
+    nav a:hover { color: #fde68a; }
+    @media (max-width: 760px) { nav { display: none; } }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 40px; padding: 8px 16px; font-size: 12px; font-weight: 600;
+      background: #e8dcc4; color: #161411; border: 1px solid rgba(253, 230, 138, 0.45);
+      white-space: nowrap; transition: background 0.15s;
+    }
+    .btn-primary:hover { background: #f4ebd8; }
+    .btn-dark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 40px; padding: 8px 18px; font-size: 12px; font-weight: 600;
+      background: #1c1917; color: #f5f0e6; white-space: nowrap; transition: background 0.15s;
+    }
+    .btn-dark:hover { background: #2e2925; }
+    .btn-outline-light {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 38px; padding: 7px 14px; font-size: 12px; font-weight: 500;
+      border: 1px solid rgba(232, 199, 130, 0.48); color: #fef3c7; white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .btn-outline-light:hover { background: rgba(232, 199, 130, 0.12); }
+    .btn-outline-light.active { background: #fde68a; color: #161411; border-color: #fde68a; font-weight: 600; }
+    .btn-outline-dark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 40px; padding: 8px 14px; font-size: 12px; font-weight: 500;
+      border: 1px solid rgba(87, 78, 68, 0.45); color: #292524; white-space: nowrap;
+    }
+    .btn-outline-dark:hover { background: rgba(120, 108, 92, 0.16); }
+
+    main { position: relative; z-index: 10; padding: 44px 0 84px; }
+    .hero-grid { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: stretch; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: 1fr 1fr; } }
+
+    .brief-strip {
+      margin-top: 40px; padding: 24px 0;
+      border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark);
+      display: grid; gap: 20px; grid-template-columns: repeat(2, 1fr);
+    }
+    @media (min-width: 960px) { .brief-strip { grid-template-columns: repeat(4, 1fr); gap: 0; } .brief-strip > div + div { border-left: 1px solid var(--line-dark); } }
+    .brief-strip > div { padding: 0 16px; }
+
+    .toolbar {
+      margin-top: 38px; padding-bottom: 24px; border-bottom: 1px solid rgba(90, 82, 72, 0.35);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
+    }
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 4px; background: #1e1b17; padding: 4px; }
+    .tab-btn {
+      min-height: 36px; padding: 6px 13px; font-size: 12px; font-weight: 500; color: #d6cfc2;
+      white-space: nowrap; transition: background 0.15s, color 0.15s;
+    }
+    .tab-btn:hover { background: #2c2721; color: #fff; }
+    .tab-btn.active { background: #efe6d5; color: #151311; font-weight: 600; }
+    .tab-btn.active-amber { background: #f2d590; color: #151311; font-weight: 600; }
+
+    section.archive-sec {
+      padding: 58px 0; border-top: 1px solid rgba(90, 82, 72, 0.32); scroll-margin-top: 76px;
+    }
+    section.archive-sec.first-sec { border-top: none; }
+    .sec-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;
+      margin-bottom: 28px;
+    }
+    .kicker { font-family: var(--font-mono); font-size: 12px; color: rgba(253, 230, 138, 0.82); }
+    .sec-title { font-family: var(--font-serif); font-size: 28px; font-weight: 700; margin-top: 4px; color: #f5f0e6; }
+    .sec-link { font-size: 12px; color: #d6cfc2; border-bottom: 1px solid #78716c; padding-bottom: 2px; white-space: nowrap; }
+    .sec-link:hover { color: #fde68a; border-color: #fde68a; }
+
+    .grid-12 { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: start; }
+    @media (min-width: 960px) {
+      .grid-12 { grid-template-columns: repeat(12, 1fr); }
+      .span-5 { grid-column: span 5; }
+      .span-7 { grid-column: span 7; }
+    }
+
+    .card-grid-3 { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .card-grid-4 { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+
+    .char-card { padding: 24px 22px 20px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.18s ease; }
+    .char-card:hover { transform: translateY(-2px); }
+    .monogram {
+      width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(110,96,76,0.45); background: #e6dcc8; color: #1e1b18;
+      font-family: var(--font-serif); font-weight: 700; font-size: 14px; flex-shrink: 0;
+    }
+    .paper-carbon .monogram { background: rgba(20,18,15,0.8); border-color: rgba(232,199,130,0.35); color: #fef3c7; }
+    .quote-clamp {
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      font-family: var(--font-serif); font-size: 13.5px; margin-top: 14px; line-height: 1.6;
+    }
+
+    .search-input {
+      min-height: 40px; padding: 8px 12px; width: 220px; max-width: 100%;
+      background: #1a1714; border: 1px solid rgba(120,108,92,0.5); color: #f5f0e6; font-size: 12px;
+    }
+    .search-input::placeholder { color: #78716c; }
+
+    /* Blur & Redaction */
+    .redacted-blur {
+      filter: blur(4px); opacity: 0.6; transition: filter 0.25s, opacity 0.25s;
+    }
+    .redacted-blur:hover { opacity: 0.85; }
+    .secret-box {
+      width: 100%; text-align: left; border: 1px solid rgba(120,108,92,0.5);
+      background: #1a1714; padding: 10px 12px; color: #e7e5e4;
+    }
+    .secret-chip {
+      display: inline-block; border: 1px solid rgba(120,108,92,0.6); background: rgba(168,162,158,0.28);
+      padding: 2px 8px; font-size: 12px; color: #292524;
+    }
+    .secret-chip:hover { background: rgba(168,162,158,0.45); }
+
+    /* Timeline */
+    .timeline-row {
+      display: grid; grid-template-columns: 64px 1fr; gap: 16px;
+      padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid rgba(90,82,72,0.32);
+    }
+    .timeline-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.78);
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-box {
+      width: 100%; max-width: 760px; max-height: 90vh; overflow-y: auto;
+      padding: 36px 32px 28px;
+    }
+    .modal-box.narrow { max-width: 520px; }
+    .dl-row {
+      display: grid; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid rgba(120,108,92,0.25);
+      font-size: 14px;
+    }
+    @media (min-width: 600px) { .dl-row { grid-template-columns: 112px 1fr; } }
+    .paper-carbon .dl-row { border-color: rgba(120,108,92,0.22); }
+    .dl-row dt { color: #675e53; font-weight: 600; font-size: 13px; }
+    .paper-carbon .dl-row dt { color: #a8a29e; }
+
+    .form-field label { display: block; font-size: 12px; font-weight: 600; color: #44403c; margin-bottom: 5px; }
+    .form-field input, .form-field textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid rgba(120,108,92,0.55);
+      background: #faf6ee; color: #1c1917; font-size: 14px;
+    }
+    .form-field textarea { resize: none; }
+
+    footer {
+      position: relative; z-index: 10; background: #12100e;
+      border-top: 1px solid rgba(90,82,72,0.35); padding: 32px 0; font-size: 12px; color: #a8a29e;
+    }
+  </style>
+</head>
+<body>
+  <div id="beam-layer" aria-hidden="true"></div>
+
+  <header>
+    <div class="container topbar">
+      <a href="#top" class="brand">항구 경찰서</a>
+      <nav aria-label="주요 기록 메뉴">
+        <a href="#police">경찰서</a>
+        <a href="#characters">등장인물</a>
+        <a href="#geography">관할 지리</a>
+        <a href="#occult">특이 기록</a>
+        <a href="#history">용어·역사</a>
+      </nav>
+      <button type="button" class="btn-primary" id="open-memo-btn">메모 남기기</button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero-grid">
+      <article class="paper-cream" style="padding:32px; display:flex; flex-direction:column; justify-content:space-between; transform:rotate(-0.5deg);">
+        <span class="pin-brass pin-left" aria-hidden="true"></span>
+        <span class="pin-brass pin-right" aria-hidden="true"></span>
+        <div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--line-paper); padding-bottom:12px; margin-bottom:20px;">
+            <span class="mono" style="font-size:12px; color:#574e44;"><strong style="color:#1e1b18;">문서 CW-001</strong> · 코스탈 서부 관할</span>
+            <span class="stamp">사무실 비치용</span>
+          </div>
+          <h1 class="serif" style="font-size:clamp(28px,3.6vw,44px); line-height:1.25; color:#141210;">항구 도시 코스탈,<br />웨스트 관할 기록철</h1>
+          <p style="margin-top:18px; font-size:15px; line-height:1.8; color:#3a332b;">
+            4차 산업 혁명 대호황의 화려한 불빛 뒤편, 범죄가 끓어오르는 지중해 항구 도시.
+            이 게시판에는 경범죄자까지 끌어모아 만든 거친 경찰서의 일상과, 전조등 불빛이 닿는 어두운 골목의 진실을 담았습니다.
+          </p>
+          <dl style="margin-top:22px; padding:14px 0; border-top:1px solid var(--line-paper); border-bottom:1px solid var(--line-paper); font-size:12px; display:grid; gap:8px; grid-template-columns:1fr 1fr;">
+            <div><dt style="color:#6d6356; display:inline;">목적 </dt><dd style="display:inline; color:#1e1b18;">항구 도시에서 문제 해결</dd></div>
+            <div><dt style="color:#6d6356; display:inline;">주무대 </dt><dd style="display:inline; color:#1e1b18;">항구 도시 전역</dd></div>
+            <div style="grid-column:1 / -1;"><dt style="color:#6d6356; display:inline;">분위기 </dt><dd style="display:inline; color:#1e1b18;">시리어스 코미디 (일상 유머와 긴박한 전투의 완급 조절)</dd></div>
+          </dl>
+        </div>
+        <div style="margin-top:24px; display:flex; flex-wrap:wrap; gap:12px;">
+          <button type="button" class="btn-dark" id="hero-open-dossier">서류철 전체 열람</button>
+          <button type="button" class="btn-outline-dark" id="hero-cycle-light">조명 전환 · 전조등 고정</button>
+        </div>
+      </article>
+
+      <div style="display:flex; flex-direction:column; transform:rotate(0.5deg);">
+        <figure style="flex:1; display:flex; flex-direction:column;">
+          <div class="photo-plate" style="flex:1; display:flex;">
+            <svg viewBox="0 0 640 380" style="width:100%; height:100%; min-height:260px; display:block; background:#0f1216;" role="img" aria-label="야간 부두 전조등 순찰 기록 도판">
+              <defs>
+                <radialGradient id="headlightCone" cx="16%" cy="74%" r="72%">
+                  <stop offset="0%" stop-color="#f5c678" stop-opacity="0.72" />
+                  <stop offset="45%" stop-color="#c98e40" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#0f1216" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#13161b" />
+                  <stop offset="100%" stop-color="#22201d" />
+                </linearGradient>
+              </defs>
+              <rect width="640" height="380" fill="url(#sky)" />
+              <g fill="#e5d09b" opacity="0.28">
+                <rect x="330" y="138" width="22" height="90" /><rect x="362" y="112" width="28" height="116" />
+                <rect x="404" y="148" width="20" height="80" /><rect x="442" y="96" width="32" height="132" />
+                <rect x="488" y="128" width="26" height="100" /><rect x="526" y="142" width="24" height="86" />
+              </g>
+              <rect x="0" y="228" width="640" height="152" fill="#18212b" />
+              <path d="M0 286 L 280 264 L 640 310 L 640 380 L 0 380 Z" fill="#1c1916" />
+              <rect width="640" height="380" fill="url(#headlightCone)" />
+              <path d="M40 284 L 195 272 L 195 292 L 40 318 Z" fill="#f7dca4" opacity="0.18" />
+              <circle cx="96" cy="276" r="5" fill="#fff0c8" />
+              <circle cx="114" cy="274" r="4" fill="#fde3a7" />
+              <text x="26" y="36" fill="#d8c398" font-size="11" font-family="IBM Plex Mono, monospace">RECORD PLATE 01 · COASTAL HARBOR</text>
+              <text x="26" y="56" fill="#9c9385" font-size="12" font-family="Noto Serif KR, serif">야간 부두 전조등 순찰 구간</text>
+            </svg>
+          </div>
+          <figcaption class="photo-caption">사진 01. 야간 부두 전조등 순찰 기록 — 오래된 석조 항구 너머로 4차 산업 혁명 이후 들어선 고층 구역이 보인다.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Brief Strip -->
+    <section class="brief-strip" aria-label="핵심 설정 요약">
+      <div>
+        <p class="mono" style="font-size:12px; color:#a8a29e;">01 · 주요 경찰서</p>
+        <p class="serif" style="font-size:20px; font-weight:600; margin-top:6px;">4곳</p>
+        <p style="font-size:12px; color:#a8a29e;">이스트 · 웨스트 · 노스 · 사우스</p>
+      </div>
+      <div>
+        <p class="mono" style="font-size:12px; color:#a8a29e;">02 · 웨스트 지구</p>
+        <p class="serif" style="font-size:20px; font-weight:600; margin-top:6px;">3개 권역</p>
+        <p style="font-size:12px; color:#a8a29e;">타운 · 루랄 · 시티</p>
+      </div>
+      <div>
+        <p class="mono" style="font-size:12px; color:#a8a29e;">03 · 종족 구분</p>
+        <p class="serif" style="font-size:20px; font-weight:600; margin-top:6px;">인간 <span style="font-size:13px; font-weight:400; color:#a8a29e;">/ 미확인 2종</span></p>
+        <p style="font-size:12px; color:#a8a29e;">대중 인식 외 악마 · 천사</p>
+      </div>
+      <div>
+        <p class="mono" style="font-size:12px; color:#a8a29e;">04 · 현장 치안 권한</p>
+        <p class="serif" style="font-size:20px; font-weight:600; margin-top:6px; color:#fde68a;">사살 면책</p>
+        <p style="font-size:12px; color:#a8a29e;">법적 처벌 면제 규정 보유</p>
+      </div>
+    </section>
+
+    <!-- Board Toolbar -->
+    <div class="toolbar">
+      <div class="tab-bar" id="category-tabs"></div>
+      <div class="tab-bar" id="lighting-tabs"></div>
+    </div>
+
+    <!-- 01. 항구 경찰서 -->
+    <section id="police" class="archive-sec first-sec" data-section="police">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">01 · 관할 기관 기록</p>
+          <h2 class="sec-title">항구 경찰서 (웨스트 폴리스)</h2>
+        </div>
+        <button type="button" class="sec-link" data-open-dossier="doc-police">상세 서류 CW-102 펼치기</button>
+      </div>
+      <div class="grid-12">
+        <article class="paper-cream span-7" style="padding:30px;">
+          <span class="pin-brass pin-left" aria-hidden="true"></span>
+          <span class="pin-brass pin-right" aria-hidden="true"></span>
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--line-paper); padding-bottom:12px; margin-bottom:18px; font-size:12px; color:#574e44;">
+            <span class="mono" style="font-weight:500; color:#1e1b18;">CW-102 · 조직 편람</span>
+            <span>코스탈 4대 중요 경찰서 중 서부 본서</span>
+          </div>
+          <div id="precinct-tabs" style="display:flex; flex-wrap:wrap; gap:6px; padding-bottom:16px; border-bottom:1px solid rgba(110,96,76,0.28); margin-bottom:20px;"></div>
+          <div id="precinct-detail"></div>
+        </article>
+        <div class="span-5" style="display:flex; flex-direction:column; gap:24px;">
+          <aside class="paper-memo" style="padding:24px; overflow:hidden; transform:rotate(0.8deg);">
+            <span class="pin-silver pin-center" aria-hidden="true"></span>
+            <div class="coffee-ring" aria-hidden="true"></div>
+            <p class="mono" style="font-size:11px; color:#574e44;">휴게실 공지 · 내부 회람</p>
+            <h3 class="serif" style="font-size:16px; font-weight:700; margin-top:4px;">서쪽 항구 경찰서 신입 유의사항</h3>
+            <ul style="margin-top:12px; padding-left:18px; font-size:13.5px; line-height:1.75; color:#2b251e;">
+              <li>‘웨스트 폴리스’보단 그냥 ‘항구 경찰서’로 통일할 것.</li>
+              <li>경범죄자 출신 선배 많으니 먼저 눈싸움 걸지 말 것.</li>
+              <li>살상 면책 권한이 있어도 야근 수당 청구서는 규격대로 쓸 것.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. 등장인물 모음집 -->
+    <section id="characters" class="archive-sec" data-section="characters">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">02 · 인물 기록실</p>
+          <h2 class="sec-title">등장인물 모음집</h2>
+          <p style="font-size:13.5px; color:#a8a29e; margin-top:6px; max-width:600px;">
+            항구 경찰서 수사반과 총경, 도시의 세 보스, 병원·성당 관계자, 주민의 신원 기록철입니다.
+            천사·악마·초능력과 연관된 항목은 기본 상태에서 비밀 처리되어 있습니다.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" class="btn-outline-light" id="toggle-secret-top">비밀 기록 열람</button>
+          <input type="search" id="char-search" class="search-input" placeholder="이름, 역할, 대사 검색..." aria-label="등장인물 검색" />
+        </div>
+      </div>
+      <div class="tab-bar" id="faction-tabs" style="margin-bottom:28px;"></div>
+      <div class="card-grid-3" id="char-grid"></div>
+    </section>
+
+    <!-- 03. 웨스트 지리 -->
+    <section id="geography" class="archive-sec" data-section="geography">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">03 · 관할 구역 안내</p>
+          <h2 class="sec-title">웨스트 지리</h2>
+        </div>
+        <button type="button" class="sec-link" data-open-dossier="doc-geography">상세 서류 CW-204 펼치기</button>
+      </div>
+      <div class="grid-12">
+        <div class="span-7" style="display:flex; flex-direction:column; gap:18px;">
+          <div style="border:1px solid #3a332b; background:#1b1814; padding:18px;">
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:#a8a29e; margin-bottom:10px;">
+              <span class="mono">도면 W-MAP</span>
+              <span>지구를 눌러 세부 기록 보기</span>
+            </div>
+            <svg viewBox="0 0 560 300" style="width:100%; height:auto; display:block;" id="west-map" role="img" aria-label="코스탈 웨스트 관할 약도">
+              <defs>
+                <pattern id="mapgrid" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(224,198,148,0.06)" stroke-width="1" />
+                </pattern>
+              </defs>
+              <rect width="560" height="300" fill="url(#mapgrid)" />
+              <path d="M0 198 C 70 192, 128 216, 186 208 C 242 200, 290 228, 356 226 C 425 224, 480 202, 560 214 L 560 300 L 0 300 Z" fill="#1b2a38" fill-opacity="0.88" />
+              <path d="M0 198 C 70 192, 128 216, 186 208 C 242 200, 290 228, 356 226 C 425 224, 480 202, 560 214" fill="none" stroke="rgba(182,202,220,0.38)" stroke-width="1.5" />
+              <text x="275" y="276" text-anchor="middle" fill="rgba(184,202,218,0.45)" font-size="11" letter-spacing="4">지중해 연안 (코스탈 만)</text>
+
+              <g id="map-rural" style="cursor:pointer;">
+                <path d="M36 42 L 246 34 L 284 114 L 194 146 L 44 134 Z" fill="rgba(92,106,78,0.2)" stroke="rgba(202,190,164,0.35)" stroke-width="1" />
+                <text x="148" y="108" text-anchor="middle" fill="#c8c0b0" font-size="13" font-weight="600">웨스트 루랄</text>
+                <text x="148" y="126" text-anchor="middle" fill="#a8a08e" font-size="10">시골 · 농장 · 평야</text>
+              </g>
+              <g id="map-town" style="cursor:pointer;">
+                <path d="M44 138 L 194 149 L 288 158 L 286 210 C 232 212, 188 202, 126 206 C 84 208, 60 198, 38 194 Z" fill="rgba(148,118,74,0.18)" stroke="rgba(202,190,164,0.35)" stroke-width="1" />
+                <rect x="116" y="204" width="6" height="22" fill="rgba(222,194,142,0.55)" />
+                <rect x="158" y="206" width="6" height="19" fill="rgba(222,194,142,0.55)" />
+                <rect x="206" y="203" width="6" height="24" fill="rgba(222,194,142,0.55)" />
+                <text x="162" y="175" text-anchor="middle" fill="#c8c0b0" font-size="13" font-weight="600">웨스트 타운</text>
+                <text x="162" y="192" text-anchor="middle" fill="#a8a08e" font-size="10">부둣가 · 어업 · 상가</text>
+              </g>
+              <g id="map-city" style="cursor:pointer;">
+                <path d="M258 46 L 516 58 L 522 204 C 460 202, 412 222, 356 220 C 316 218, 294 210, 292 208 L 292 152 L 288 112 Z" fill="rgba(214,162,92,0.34)" stroke="#e5bc6f" stroke-width="2" />
+                <text x="408" y="134" text-anchor="middle" fill="#fff3d8" font-size="13.5" font-weight="700">웨스트 시티</text>
+                <text x="408" y="152" text-anchor="middle" fill="#a8a08e" font-size="10">도심 · 유흥거리 · 인프라</text>
+              </g>
+
+              <path d="M150 154 C 218 148, 282 146, 326 144" fill="none" stroke="rgba(232,196,126,0.45)" stroke-width="1.5" stroke-dasharray="3 4" />
+              <g>
+                <circle cx="274" cy="166" r="7" fill="#9e3528" stroke="#f2ece0" stroke-width="1.5" />
+                <text x="274" y="28" text-anchor="middle" fill="#e5d5b5" font-size="10">항구 경찰서 위치 (웨스트 타운 북동쪽)</text>
+                <line x1="274" y1="34" x2="274" y2="158" stroke="rgba(229,213,181,0.3)" stroke-width="1" stroke-dasharray="2 3" />
+              </g>
+            </svg>
+          </div>
+          <div id="district-tabs" style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;"></div>
+        </div>
+        <article class="paper-cream span-5" style="padding:28px;" id="district-detail"></article>
+      </div>
+    </section>
+
+    <!-- 04. 특이 기록 -->
+    <section id="occult" class="archive-sec" data-section="occult">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">04 · 비공식 별첨 서류</p>
+          <h2 class="sec-title">초능력과 알려지지 않은 종족</h2>
+        </div>
+        <button type="button" class="btn-outline-light" id="toggle-secret-occult">내부 비공식 기록 확인</button>
+      </div>
+      <article class="paper-carbon" style="padding:32px;">
+        <span class="pin-silver pin-left" aria-hidden="true"></span>
+        <span class="pin-silver pin-right" aria-hidden="true"></span>
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-bottom:1px solid rgba(120,108,92,0.35); padding-bottom:12px; margin-bottom:22px;">
+          <span class="mono" style="font-size:12px; color:#a8a29e;">CW-309 · 하단 캐비닛 보관</span>
+          <span class="stamp-dark" id="occult-stamp">일반 열람본</span>
+        </div>
+        <div style="display:grid; gap:26px;">
+          <div>
+            <h3 class="serif" style="font-size:18px; color:#f5f0e6;">초능력의 발현 조건</h3>
+            <p style="margin-top:8px; font-size:15px; color:#d6cfc2; line-height:1.8;">
+              항구 도시 전역의 사람들은 초능력에 대해 그저 오래된 <strong style="color:#fff;">괴담이나 미신</strong>이라고 믿는다.
+              공식 수사 일지에서도 기이한 목격담은 모두 오인 신고로 분류된다.
+            </p>
+            <div style="margin-top:12px; border:1px solid rgba(120,108,92,0.45); background:rgba(10,9,8,0.65); padding:16px;">
+              <span class="mono" id="occult-label" style="display:block; font-size:11px; color:rgba(253,230,138,0.85); margin-bottom:6px;">가려진 추신 (클릭하여 확인)</span>
+              <button type="button" id="occult-blur-btn" class="redacted-blur" style="text-align:left; width:100%; font-size:14px; color:#a8a29e;">
+                실제로 초능력은 악마 또는 천사의 힘을 가지거나, 악마·천사의 피를 이은 자들에게서만 발현된다.
+              </button>
+            </div>
+          </div>
+          <div style="border-top:1px solid rgba(120,108,92,0.35); padding-top:20px;">
+            <h3 class="serif" style="font-size:18px; color:#f5f0e6;">등재 종족과 알려지지 않은 존재</h3>
+            <dl style="margin-top:12px; font-size:14px; display:grid; gap:12px;">
+              <div style="display:flex; flex-wrap:wrap; gap:8px 24px; padding-bottom:12px; border-bottom:1px solid rgba(120,108,92,0.22);">
+                <dt style="width:100px; color:#a8a29e;">보편적 종족</dt>
+                <dd style="color:#e7e5e4;">인간 — 코스탈 사회를 이루며 살아가는 대다수 시민.</dd>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px 24px;">
+                <dt style="width:100px; color:rgba(253,230,138,0.85);">미확인 종족</dt>
+                <dd style="color:#e7e5e4;">
+                  악마 · 천사 — 일반인들에겐 그저 성경에 나오는 존재로 인식된다.
+                  <span id="occult-species-tail" class="redacted-blur" style="margin-left:6px; color:#a8a29e;">(단, 실제로 존재한다.)</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 05. 용어 & 역사 -->
+    <section id="history" class="archive-sec" data-section="history">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">05 · 기본 용어 및 연대기</p>
+          <h2 class="sec-title">용어 정리와 코스탈의 역사</h2>
+        </div>
+        <button type="button" class="sec-link" data-open-dossier="doc-history">상세 서류 CW-401 펼치기</button>
+      </div>
+      <div class="grid-12">
+        <article class="paper-cream span-5" style="padding:28px;">
+          <span class="pin-brass pin-center" aria-hidden="true"></span>
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line-paper); padding-bottom:10px; margin-bottom:12px; font-size:12px; color:#574e44;">
+            <span class="mono" style="font-weight:500; color:#1e1b18;">색인 · 용어 대장</span>
+            <span>공식 표기 기준</span>
+          </div>
+          <dl id="glossary-list"></dl>
+        </article>
+        <div class="span-7" id="history-list" style="padding-left:8px;"></div>
+      </div>
+    </section>
+
+    <!-- 06. 사무실 게시판 -->
+    <section id="board" class="archive-sec">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">06 · 현장 게시판</p>
+          <h2 class="sec-title">사무실 메모와 전언</h2>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="reset-memos-btn" style="font-size:12px; color:#a8a29e; display:none;">초기 메모로 복원</button>
+          <button type="button" class="btn-outline-light" id="open-memo-btn-2">+ 쪽지 붙이기</button>
+        </div>
+      </div>
+      <div class="card-grid-4" id="memo-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:center;">
+      <div>
+        <p class="serif" style="font-size:14px; color:#e7e5e4;">코스탈 웨스트 항구 경찰서 기록실</p>
+        <p style="margin-top:4px;">퇴근 시 전조등 소등 및 2층 사무실 커피포트 전원 확인 부탁드립니다.</p>
+      </div>
+      <div style="display:flex; gap:14px;">
+        <a href="#top">맨 위로</a><span>·</span>
+        <button type="button" data-open-dossier="doc-police" style="color:inherit;">서류철 목차</button><span>·</span>
+        <button type="button" id="open-memo-btn-3" style="color:inherit;">메모 남기기</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dossier Modal -->
+  <div id="dossier-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-box paper-cream" id="dossier-modal-content"></div>
+  </div>
+
+  <!-- Character Modal -->
+  <div id="char-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-box paper-cream" id="char-modal-content"></div>
+  </div>
+
+  <!-- Memo Modal -->
+  <div id="memo-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-box narrow paper-cream">
+      <span class="pin-brass pin-center" aria-hidden="true"></span>
+      <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--line-paper); padding-bottom:12px; margin-bottom:18px;">
+        <div>
+          <p class="mono" style="font-size:11px; color:#574e44;">사무실 게시판 쪽지</p>
+          <h2 class="serif" style="font-size:20px; margin-top:4px;">새 메모 남기기</h2>
+        </div>
+        <button type="button" id="close-memo-btn" style="border:1px solid var(--line-paper); width:36px; height:36px;">✕</button>
+      </div>
+      <form id="memo-form" style="display:grid; gap:14px;">
+        <div class="form-field">
+          <label for="m-title">제목</label>
+          <input id="m-title" required maxlength="48" placeholder="예: 2층 프린터 토너 교체 안내" />
+        </div>
+        <div style="display:grid; gap:12px; grid-template-columns:1fr 1fr;">
+          <div class="form-field">
+            <label for="m-author">작성자</label>
+            <input id="m-author" maxlength="20" placeholder="예: 김 경위" />
+          </div>
+          <div class="form-field">
+            <label for="m-section">소속 부서</label>
+            <input id="m-section" maxlength="20" value="강력계 1팀" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="m-body">내용</label>
+          <textarea id="m-body" rows="4" required maxlength="260" placeholder="게시판에 붙여둘 메모를 적어주세요."></textarea>
+        </div>
+        <div>
+          <span style="display:block; font-size:12px; font-weight:600; color:#44403c; margin-bottom:6px;">용지 선택</span>
+          <div style="display:flex; gap:8px;" id="memo-tone-btns">
+            <button type="button" class="btn-outline-dark" data-tone="cream" style="background:#1c1917;color:#fff;">미색 용지</button>
+            <button type="button" class="btn-outline-dark" data-tone="aged">줄눈 메모지</button>
+            <button type="button" class="btn-outline-dark" data-tone="slate">먹지 메모</button>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; border-top:1px solid var(--line-paper); padding-top:14px;">
+          <button type="button" class="btn-outline-dark" id="cancel-memo-btn">취소</button>
+          <button type="submit" class="btn-dark">게시판에 부착</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const PRECINCTS = [
+      { id: 'west', code: 'POL-W', name: '항구 경찰서', alias: '웨스트 폴리스 (구분 시 서쪽 항구 경찰서)', jurisdiction: '웨스트 타운 · 웨스트 루랄 · 웨스트 시티', summary: '코스탈 서쪽 전역의 치안을 담당하는 본서. 잦은 강력 범죄와 만성적인 인력난으로 경범죄자들을 대거 등용해 내부 분위기가 꽤 험악하다.', note: '현장 판단에 따라 용의자를 사살해도 법적 처벌을 받지 않는 특수 면책 권한을 보유하고 있다. 물론 서류 작성까지 면제되진 않는다.' },
+      { id: 'east', code: 'POL-E', name: '이스트 경찰서', alias: '동부 관할서', jurisdiction: '코스탈 동부 구역', summary: '코스탈 4대 중요 경찰서 중 동쪽 권역을 맡는 관할서. 행정 구역 구분을 위해 공식 문서에서만 상호 명칭을 병기한다.', note: '인수인계 회의 때 웨스트 측 인원들이 늦게 들어와도 별말은 안 하지만, 빈 커피포트는 꼭 다시 채워두고 가라고 한다.' },
+      { id: 'north', code: 'POL-N', name: '노스 경찰서', alias: '북부 관할서', jurisdiction: '코스탈 북부 구역', summary: '코스탈 4대 중요 경찰서 중 북쪽 내륙과 인접한 관할서. 웨스트의 광역 수배나 도주 차량이 넘어올 때 공조 요청이 자주 오간다.', note: '무전으로 협조를 구하면 "또 서쪽 항구냐"는 한숨이 먼저 들린다. 그래도 길은 잘 막아준다.' },
+      { id: 'south', code: 'POL-S', name: '사우스 경찰서', alias: '남부 관할서', jurisdiction: '코스탈 남부 해안 구역', summary: '코스탈 4대 중요 경찰서 중 남쪽 권역을 담당하는 관할서. 해안을 끼고 있어 웨스트 타운의 어선 및 해상 출입 기록을 공유한다.', note: '합동 단속이 잡히면 햇빛 잘 드는 남쪽 부두로 나가는 날이라 웨스트 경관들이 은근히 반긴다.' }
+    ];
+
+    const DISTRICTS = [
+      { id: 'town', code: 'W-01', name: '웨스트 타운', landscape: '해안가 · 부둣가 · 상가 밀집지', keywords: ['어업','해안가','마을','부둣가','각종 상가','상업시설'], description: '파도 소리와 경매장 외침으로 하루가 시작되는 웨스트의 오래된 항구 마을. 어업 종사자들과 부둣가 상인, 크고 작은 상업시설이 해안선을 따라 촘촘히 들어서 있다.', memo: '비 오는 날 순찰을 돌면 구두에 바닷물과 생선 비늘이 동시에 배어든다. 그래도 새벽에 문 여는 골목 국밥집 하나만큼은 시내 어느 식당도 못 이긴다.', patrol: '주간 상가 분쟁 · 야간 부두 밀수 및 다툼 신고 잦음' },
+      { id: 'rural', code: 'W-02', name: '웨스트 루랄', landscape: '시골 · 농장 · 비옥한 평야', keywords: ['시골','농장','넓고 비옥한 땅'], description: '해안의 짠 바람이 잦아드는 안쪽 내륙에 넓고 비옥한 땅이 펼쳐진 농촌 지역. 소박한 농장과 시골 마을이 이어져 웨스트에서 가장 평온한 풍경을 간직하고 있다.', memo: '시티에서 차로 조금만 벗어나도 신호등이 사라진다. 가끔 농장 울타리가 부서졌다는 신고로 출동했다가, 밤늦은 시간에도 말없이 내어주는 귤 한 봉지를 얻어온다.', patrol: '평온한 구역 · 야간 무전 음영 지역 및 비포장도로 주의' },
+      { id: 'city', code: 'W-03', name: '웨스트 시티', landscape: '도심 · 유흥거리 · 기반시설', keywords: ['북적한 도시','유흥거리','많은 일자리','각종 인프라'], description: '4차 산업 혁명 대호황 이후 급격히 팽창한 코스탈 서부의 중심 도심. 수많은 일자리와 탄탄한 인프라, 밤이 꺼지지 않는 유흥거리가 한곳에 뒤섞여 있다.', memo: '가장 밝은 간판 바로 뒷골목이 가장 어둡다. 항구 경찰서 전조등이 밤새 식지 않는 이유의 절반 이상은 이 동네에서 벌어지는 일 때문이다.', patrol: '강력 범죄 최다 발생 · 야간 유흥거리 집중 순찰 구역' }
+    ];
+
+    const GLOSSARY = [
+      { term: '코스탈', reading: 'Coastal', def: '지중해 도시 국가를 지칭하며, 항구도시 전반을 뜻하는 말.', note: '4차 산업 혁명 대호황으로 가장 부유한 국가로 성장했으나 빈부격차도 극심하다.' },
+      { term: '웨스트', reading: 'West', def: '코스탈의 서쪽 도시 지역을 통칭하는 이름.', note: '해안의 웨스트 타운, 내륙의 웨스트 루랄, 도심의 웨스트 시티를 모두 포함한다.' },
+      { term: '항구 경찰서', reading: '웨스트 폴리스', def: '웨스트 전역을 관할하는 경찰서. "웨스트 폴리스"보다 훨씬 자주 쓰는 호칭.', note: '이스트·노스·사우스 등 다른 경찰서와 구분할 때는 가끔 "서쪽"을 앞에 붙인다.' },
+      { term: '서쪽 항구 경찰서', reading: '비공식 구분 호칭', def: '타 관할과 혼동을 피하려 "서쪽"을 앞에 붙여 부르는 말.', note: '공문서나 타 지역 공조 무전에서 드물게 쓰이며 일상 대화에선 거의 생략한다.' }
+    ];
+
+    const HISTORY = [
+      { step: '01', period: '전환기', title: '4차 산업 혁명과 대호황', desc: '지중해 항구 도시 국가 코스탈이 4차 산업 혁명의 물결을 타고 전례 없는 경제 대호황을 맞이했다.', next: '거대한 자본과 신규 인프라가 웨스트 시티를 비롯한 주요 도심으로 몰려들었다.' },
+      { step: '02', period: '성장기', title: '가장 부유한 국가로의 도약', desc: '가파른 성장 끝에 코스탈은 세계에서 가장 부유한 국가로 자리 잡았고, 화려한 유흥거리와 일자리가 폭발적으로 늘어났다.', next: '밤에도 불빛이 꺼지지 않는 도시가 완성되었지만 그늘도 같은 속도로 깊어졌다.' },
+      { step: '03', period: '균열기', title: '빈부격차 심화와 제도적 문제', desc: '너무 빠른 경제 성장은 극심한 빈부격차를 낳았고, 법과 행정이 현실의 속도를 따라잡지 못하는 제도적 문제들이 곳곳에서 터져 나왔다.', next: '기존 치안 체계만으로는 도심과 항구의 갈등을 감당할 수 없게 되었다.' },
+      { step: '04', period: '현재', title: '범죄율 상승과 항구 경찰서의 특수 권한', desc: '급증한 범죄와 무너진 치안 속에서 항구 경찰서는 경범죄자들까지 대거 등용하며 몸집을 키웠고, 사람을 죽여도 법적 처벌을 받지 않을 권한을 갖게 되었다.', next: '거칠어진 경찰서 내부 분위기 속에서도, 오늘 밤 항구의 문제를 해결할 순찰차 전조등은 여전히 켜져 있다.' }
+    ];
+
+    const DOSSIERS = [
+      { id: 'doc-police', num: 'CW-102', cat: '항구 경찰서', title: '웨스트 관할 경찰서 운용 및 면책 규정', sub: '경범죄자 등용 실태와 현장 발포 면책권 안내서', stamp: '열람 허용', date: '보존 문서 · 본서 2층', paras: ['코스탈에는 이스트, 웨스트, 노스, 사우스 등 네 곳의 중요 경찰서가 자리하고 있다. 그중 서쪽 지역을 담당하는 곳은 "웨스트 폴리스"라고도 불리지만, 현장에서는 대개 "항구 경찰서"라는 이름으로 통한다.', '타 관할과 명확히 구분해야 할 때면 "서쪽"을 앞에 붙이기도 하지만 일상 대화에서는 자주 쓰지 않는다. 4차 산업 혁명 이후 범죄가 급증하면서 인력을 채우기 위해 경범죄자들을 대거 등용했고, 덕분에 사무실 안팎의 분위기는 여느 관공서와 달리 꽤 험악하다.', '극심한 범죄율과 악화된 치안을 억제하기 위해 항구 경찰서는 사람을 죽여도 법적 처벌을 받지 않을 막강한 권한을 지니고 있다.'], memo: '인사과 추신: 경범죄 전력이 있어도 지각 3번이면 똑같이 벌점입니다. 방아쇠보다 근태가 더 무서운 법입니다.' },
+      { id: 'doc-geography', num: 'CW-204', cat: '웨스트 지리', title: '웨스트 3개 지구 지형 및 순찰 편람', sub: '타운 · 루랄 · 시티 권역별 특성과 주요 현장', stamp: '현장 참고', date: '지도 보관 · 작전실', paras: ['해안과 맞닿은 웨스트 타운은 어업, 부둣가, 마을, 각종 상가와 상업시설이 어우러진 항구의 원형이다.', '그 안쪽 내륙에는 시골 마을과 농장, 넓고 비옥한 땅이 펼쳐진 웨스트 루랄이 자리한다. 반면 웨스트 시티는 북적한 도시와 유흥거리, 많은 일자리와 각종 인프라가 집약된 경제의 심장부다.', '순찰차 한 대가 하루 밤 사이에 짠내 나는 부둣가와 고요한 농장길, 그리고 네온사인이 번쩍이는 도심 골목을 모두 오간다.'], memo: '차량계 메모: 루랄 갔다 온 순찰차는 하부 흙 좀 털고 타운으로 내려가세요. 어시장 상인들이 또 한소리 합니다.' },
+      { id: 'doc-occult', num: 'CW-309', cat: '초능력 · 종족', title: '미확인 현상 및 비공식 종족 참고 철', sub: '대중적 괴담 인식과 현장 목격 보고의 간극', stamp: '대외 주의', date: '별도 캐비닛 · 하단 서랍', paras: ['코스탈 시민 대다수는 세상에 존재하는 보편적인 종족을 오직 인간뿐이라고 알고 있으며, 천사와 악마는 그저 성경에 나오는 존재로 인식한다. 초능력이라는 말 역시 괴담이나 미신 취급을 받는다.', '그러나 기록실 하단 서랍의 목격담들은 초능력이 악마나 천사의 힘을 가지거나 그들의 피를 이은 자들에게서만 발현된다는 사실을 가리킨다.'], memo: '당직자 메모: 이걸 보고서에 그대로 올리면 정신과 검진 추천서가 먼저 날아온다. 그냥 "강풍으로 인한 시설물 파손"이라고 적자.' },
+      { id: 'doc-history', num: 'CW-401', cat: '용어 · 역사', title: '코스탈 경제 대호황과 치안 악화 연대기', sub: '4차 산업 혁명 이후 제도적 공백에 관한 요약 기록', stamp: '보존 완료', date: '자료실 · 열람대', paras: ['지중해 도시 국가 코스탈은 4차 산업 혁명으로 대호황을 겪으며 가장 부유한 국가로 성장했다. 그러나 지나치게 빠른 성장은 극심한 빈부격차와 제도적 문제를 남겼다.', '제도적 안전망이 비어 있는 사이 범죄율은 크게 치솟았고, 결국 법적 처벌 면제라는 극단적 권한을 쥔 항구 경찰서가 도시를 지탱하게 되었다.'], memo: '서기 메모: 옛날 사진 보면 부둣가가 참 조용했다던데. 그때나 지금이나 바다 냄새만큼은 똑같은 게 다행일까.' }
+    ];
+
+    const CHARACTERS = [
+      { id:'arthur', code:'PER-01', name:'아서', mono:'AS', faction:'police', factionLabel:'경찰서 · 수사반', isSquad:true, stamp:'경감 · 수사반', gender:'남성', species:'인간(악마)', pubSpecies:'인간', age:'31세', role:'계급: 경감', quote:'참나. 이번 일은 눈감으마. 그치만 다음부턴 제대로 해. 알았어?', body:'180cm, 72kg, 다부진 체격, 뱀눈, 금안, 퇴폐미', outfit:'경찰 제복, 경찰 모자 (얼굴에 그림자가 옅게 짐)', personality:'냉철, 까칠, 다정, 희생적', ability:'초재생 (고통은 없음) / 악마 변신 — 푸른 불꽃과 함께 4m 크기의 미노타우르스 같은 체형으로 변신. 얼굴에 청색 메카닉 투구와 양쪽 뿔을 갖추고 청색 갑주 형태의 건틀릿을 착용함.', abilitySecret:true, roleSummary:'사건 브리핑, 임무 조달, 무력 진압, 행동 대장, 지식인', likes:'꽃, 술, 담배, 에스프레소, 고기', values:'모두를 지키고 싶음', bg:'떠돌이처럼 살다가 항구 경찰서에 취직했다.', tone:'cream', note:'담백하고 중저음의 툴툴거리는 말투.', secret:true },
+      { id:'molotov', code:'PER-02', name:'몰로토프 보바', mono:'MB', faction:'police', factionLabel:'경찰서 · 수사반', isSquad:true, stamp:'경사 · 수사반', gender:'여성', species:'인간', age:'27세', role:'계급: 경사', quote:'너도 와인 좋아해? 뭐.. 좋은 취향이네. 혹시 뭐 먹고 싶은 거 있어?', body:'180cm, 68kg, 건강한 체격, 글래머, 에메랄드 눈, 왼쪽 애꾸눈, 남청색 장발', outfit:'하늘색 와이셔츠, 청색 줄무늬 넥타이, 왼쪽 안대', personality:'무뚝뚝, 계산적, 조용함', ability:"악마화 ('악마 루어'와 계약) — 3m 크기의 유혹적인 서큐버스 외형. 비행, 그림자 순간이동, 그림자 주머니 사용.", abilitySecret:true, roleSummary:'정보 수집, 사건 탐색', likes:'와인, 취향 공유, 관심 받기', bg:'부모의 학대로 왼쪽 눈을 잃은 끝에 부모를 살해했다. 이후 여러 사건을 겪으며 옥살이와 출소를 반복하다 항구 경찰서에 들어왔다.', tone:'cream', note:'차분한 말투.', secret:true },
+      { id:'crown', code:'PER-03', name:'크라운', mono:'CR', faction:'police', factionLabel:'경찰서 · 수사반', isSquad:true, stamp:'경사 · 수사반', gender:'남성', species:'인간', age:'32세', role:'계급: 경사', quote:'흑흑... 여기 내가 기록한 거야, 잘 써도 되고 버려도... 미안, 난 구제불능이야.', body:'164cm, 60kg, 다부진 체격, 건치, 삼백안, 흑안, 연녹색 단발', outfit:'우울한 가면 (싸우거나 진짜 필요할 때만 벗음), 경찰 제복', personality:'우울함, 선함', traits:['이중인격 (제스터 수록)'], roleSummary:'심문관, 잔업 정리, 기록자', likes:'일기 쓰기, 낚시, 소통하기', dislikes:'거짓말, 따돌림', bg:'심리상담사로 일했으나 모종의 사건으로 제스터가 어쩔 수 없이 사람을 죽이게 되었고, 수감 생활 끝에 항구 경찰서에서 일하게 되었다.', tone:'aged', note:'울먹이는 중저음 말투.', alterEgo:{ name:'제스터', mono:'JS', gender:'남성', species:'인간', age:'32세', role:'크라운의 이중인격', quote:'저런 저런~... 내 도움이 필요하신가?', personality:'또라이, 현명함, 능글맞음, 부조리에 반항적임', traits:['크라운의 이중인격','화려한 언변','강한 무력','높은 무기 운용력'], roleSummary:'진두지휘, 조언자', bg:'파병 시절의 괴로움에서 비롯되어 생겨난 새로운 인격.', note:'여유롭고 능글맞은 말투.' } },
+      { id:'mayo', code:'PER-04', name:'그라배타 마요', mono:'GM', faction:'police', factionLabel:'경찰서 · 수사반', isSquad:true, stamp:'순경 · 수사반', gender:'여성', species:'인간', age:'23세', role:'계급: 순경', quote:'순경, 그라배타 마요입니다! 반갑습니다!', body:'153cm, 43kg, 슬림, 청안, 남색 보브컷, 뽀얀 피부', outfit:'경찰 제복', personality:'활발함, 호기심 많음, 발랄함, 솔직함', ability:'염력 (수저를 휘거나 무거운 물체를 들어올림, 에너지 소비 큼) / 사이코키네시스 (현장의 기억과 사건 실마리를 옅게 감지하며 수사반이 적극 활용함)', abilitySecret:true, roleSummary:'사건 증거 수집, 분위기 메이커', likes:'디저트, 밥 먹기, 관심 받기', dislikes:'팀원의 부상, 무관심 받기', bg:'명문 경찰대 졸업 후 모종의 사건으로 웨스트로 인사 발령되었다.', tone:'cream', note:'밝은 경어체를 사용.', secret:true },
+      { id:'baek', code:'PER-05', name:'백소월', mono:'BS', faction:'police', factionLabel:'경찰서 · 총경', stamp:'총경 · 본서', gender:'남성', species:'인간', age:'78세', role:'계급: 총경', quote:'껄껄... 자네도 일이 힘든가 보군. 이해하네.', body:'190cm, 90kg, 다부진 거구, 백발, 땋은 머리, 주름짐, 회갈색 눈', outfit:'경찰 제복, 오른쪽 안대, 파이프 담배, 경찰 모자', personality:'차분함, 유순함, 털털함', ability:'빙결 — 과거 해적과 싸우다 강제로 힘을 주입받음. 위력이 강하고 범위가 넓으나 에너지 소비가 큼.', abilitySecret:true, specialty:'강한 무력, 전술적 지략, 최후의 보류', roleSummary:'경찰서 최고 무력의 사내', likes:'럼주, 뜨개질, 레코드판 수집', dislikes:'정치질, 부상', relations:[{t:'수사반',n:'재밌는 아이들'},{t:'보스',n:'불편한 놈들'}], tone:'aged', note:'걸걸하고 인자한 말투.', secret:true },
+      { id:'bigbaby', code:'PER-06', name:'빅베이비', mono:'BB', faction:'boss', factionLabel:'보스 · 불법 유통', stamp:'요주의 인물', gender:'남성', species:'인간', age:'28세', role:'분유회사 CEO / 불법유통업자', quote:'well well~. 이 빅 베이비를 보기 위해 제대로 오셨구만.', body:'190cm, 89kg, 거구, 금이빨 하나, 백안, 노란 아기 머릿결', outfit:'비싼 털 목도리, 벨벳 양복, 연붉은 와이셔츠, 검은 정장바지, 황금 너클(주머니 소지)', personality:'오만함, 강압적, 사교적', specialty:'주먹 쓰기, 서류 정리, 돈으로 회유', tone:'carbon', note:'거만하고 자만심이 높은 말투.' },
+      { id:'baddad', code:'PER-07', name:'배드대드', mono:'BD', faction:'boss', factionLabel:'보스 · 무기 밀매', stamp:'요주의 인물', gender:'남성', species:'인간', age:'42세', role:'무기밀매업자 / 할렘가의 대부', quote:'아직 네가 보지 못한 거라도 있나 보군, 여긴 내 관할이다. 쥐들은 꺼지도록.', body:'177cm, 76kg, 다부진 체격, 왼쪽 애꾸눈, 삼백안, 흑안, 대머리, 꿰맨 상처', outfit:'남색 양복, 검은 조끼, 회중시계, 남색 페도라, 하늘색 와이셔츠', personality:'침착함, 조용함, 계산적, 이해타산적', specialty:'전술 도끼 사용. 조직원 복지를 잘 챙겨 조직력이 강하며, 나이가 들었으나 머더 마더와 호각으로 싸울 수 있음.', tone:'carbon', note:'걸걸한 말투.' },
+      { id:'mothermother', code:'PER-08', name:'머더 마더', mono:'MM', faction:'boss', factionLabel:'보스 · 카지노', stamp:'요주의 인물', gender:'여성', species:'인간', age:'35세', role:'카지노 사장 / 살인청부업자', quote:'어머, 내가 실수한 건 아니겠지? 술이 알딸딸해서 말야~', body:'180cm, 64kg, 건장한 체격, 풍만한 가슴, 연갈색 단발, 청안', outfit:'빨간 정장, 연붉은 와이셔츠, 빨간 페도라', personality:'여유러움, 관대함, 침착함', specialty:'리볼버 두 자루와 카타나 두 자루를 다루며 혼자서 다수를 처리 가능.', tone:'carbon', note:'나른하고 여유롭고 부드러운 말투.' },
+      { id:'rosie', code:'PER-09', name:'로지 소피아', mono:'RS', faction:'hospital', factionLabel:'병원 · 중증외상센터', stamp:'협력 의료진', gender:'여성', species:'인간', age:'29세', role:'중증외상센터 팀장', quote:'네에.. 다음 환자분 어서 오세요. 바쁘니까.', extraQuote:'여보세요. 아서?... 응. 나 좀 심심하거든. 닥치고 내 말이나 들어, 아서.', body:'172cm, 69kg, 풍만한 가슴, 흰머리(부분적 빨간 브릿지), 청안, 다크서클', outfit:'의사 가운, 검은 니트', personality:'자기중심적, 호전적임, 여유러움', roleSummary:'싸움 중재자', relations:[{t:'아서',n:'몰래 짝사랑 중'},{t:'몰로토프 보바',n:'수다 떠는 사이'}], tone:'cream', note:'나른하고 피곤에 찌든 말투.' },
+      { id:'matteo', code:'PER-10', name:'마테오', mono:'MT', faction:'church', factionLabel:'천주교 · 성당', stamp:'성직자 기록', gender:'남성', species:'인간', age:'43세', role:'신부', quote:'내가 뭐라 했는지 몰라도 우리 클레어한테 손톱만큼도 건드릴 순 없어, 이 빡통들아!', body:'182cm, 80kg, 다부진 체격, 다크서클, 금안, 밤색 단발', outfit:'신부 복장, 장갑, 성수', personality:'거침, 다정, 호승심 강함', likes:'술, 카드게임', dislikes:'성경구절, 가톨릭 교리, 악마', pubDislikes:'성경구절, 가톨릭 교리, [열람 제한]', values:'사람들을 대표해 하느님을 섬기기보단 이웃과 함께 살아가는 소명', relations:[{t:'아서',n:'좋은 술 친구'},{t:'클레어',n:'혈연 아닌 부녀관계'}], tone:'aged', note:'거칠고 나른한 말투.', secret:true },
+      { id:'claire', code:'PER-11', name:'클레어', mono:'CL', faction:'church', factionLabel:'천주교 · 수도원', stamp:'성직자 기록', gender:'여성', species:'인간', age:'20세', role:'수녀', quote:'우와! 진짜요? 정말정말 이뻐요! 근데.. 우리 아빠한테 비밀이에요. 알았죠?', body:'157cm, 64cm(원문 표기), 풍만한 가슴, 밤색 눈, 노란 머리', outfit:'수녀복, 십자가 목걸이', personality:'온화함, 순수함, 소신 있음', likes:"따뜻한 차, '빨간' 책 수집, 수도원 벗어나기", dislikes:'마테오를 모욕하는 것, 무관심 받기', relations:[{t:'아서',n:'착한 삼촌!'},{t:'마테오',n:'고집불통 아빠'},{t:'그라배타 마요',n:'제일 친한 누나'}], tone:'cream', note:'활기찬 존댓말.' },
+      { id:'sera', code:'PER-12', name:'세라', mono:'SR', faction:'resident', factionLabel:'주민', stamp:'시민 기록', gender:'여성', species:'인간(천사)', pubSpecies:'인간', age:'26세', role:'모델 (천사: 집행인)', pubRole:'모델', quote:'어머~. 괜찮으신가요? 걱정 마세요. 제가 있으니까.', body:'165cm, 69kg, 풍만한 가슴, 연보랏빛 머리, 청안', outfit:'트렌치 코트, 주얼리', personality:'다정, 친절, 공리주의적', likes:'클래식 음악, 발레, 꽃', dislikes:'악마, 쓴 음식, 오만함', pubDislikes:'[열람 제한], 쓴 음식, 오만함', relations:[{t:'아서',n:'악마인지 의심함',secret:true},{t:'마테오',n:'자신의 정체를 알까 봐 신경 씀',secret:true}], tone:'cream', note:'예의 바른 존댓말.', secret:true }
+    ];
+
+    const SEED_MEMOS = [
+      { id:'memo-1', title:'신입 경관 필독 (호칭 안내)', body:'타 경찰서랑 구분할 때 빼곤 "서쪽 항구 경찰서"라고 다 붙이지 마세요. 무전 길어지면 반장님이 마이크 끕니다. 그냥 항구 경찰서라고 부르면 됩니다.', author:'박 선임', section:'강력계 2팀', time:'야간 근무 중', tone:'cream', rot:-0.9 },
+      { id:'memo-2', title:'면책 권한 오해 금지', body:'사람을 죽여도 법적 처벌 안 받는 권한은 어디까지나 치안 유지를 위한 현장 사안 기준입니다. 어제 탕비실 마지막 요거트 먹은 사람 찾겠다고 권총 빼지 마십시오.', author:'총무 담당', section:'본서 1층', time:'금요일 오후', tone:'aged', rot:0.8 },
+      { id:'memo-3', title:'전조등 배터리 점검 요망', body:'웨스트 루랄 비포장길 다녀온 4호차 전조등이 가끔 깜빡입니다. 밤에 어두워지면 길 잃는 건 둘째치고, 괜히 이상한 괴담 본다고 다들 호들갑 떨어서 정비 맡겼습니다.', author:'차량 관리', section:'지하 차고', time:'화요일 새벽', tone:'slate', rot:-0.5 },
+      { id:'memo-4', title:'비 오는 날 부둣가 순찰 팁', body:'웨스트 타운 쪽으로 나갈 땐 여분 양말 꼭 챙기세요. 파도 맞는 날엔 장화 신어도 결국 젖습니다. 돌아와서 라디에이터 위에 올려둘 때 이름 적어두시길.', author:'최 경장', section:'해안 순찰', time:'비 오는 밤', tone:'cream', rot:0.6 }
+    ];
+
+    const STORAGE_KEY = 'coastal_west_police_memos_html_v1';
+    const state = {
+      category: 'all',
+      light: 'headlight',
+      precinct: 'west',
+      district: 'city',
+      faction: 'all',
+      search: '',
+      reveal: false,
+      dossierId: null,
+      charId: null,
+      persona: 'main',
+      memoTone: 'cream',
+      memos: loadMemos()
+    };
+
+    function loadMemos() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr) && arr.length) return arr; }
+      } catch (e) {}
+      return SEED_MEMOS.slice();
+    }
+    function saveMemos() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.memos)); } catch (e) {}
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    // Lighting
+    const LIGHT_LABELS = { headlight: '전조등 고정', follow: '커서 추적', office: '사무실 등' };
+    function renderBeam(cx = 35, cy = 25) {
+      const layer = document.getElementById('beam-layer');
+      document.body.classList.toggle('lit', state.light === 'office');
+      if (state.light === 'office') {
+        layer.innerHTML = '<div class="beam-office"></div>';
+        return;
+      }
+      const motes = [[14,22,2.5],[26,38,2],[18,54,3],[42,28,2],[34,64,2.5],[56,44,2]]
+        .map((m,i) => `<span class="dust" style="top:${m[0]}%;left:${m[1]}%;width:${m[2]}px;height:${m[2]}px;animation-delay:${i*1.3}s;"></span>`).join('');
+      if (state.light === 'headlight') {
+        layer.innerHTML = `<div class="beam-static-1"></div><div class="beam-static-2"></div><div class="beam-vignette"></div>${motes}`;
+      } else {
+        layer.innerHTML = `<div style="position:absolute;inset:0;background:radial-gradient(520px circle at ${cx}% ${cy}%, rgba(252,212,140,0.24) 0%, rgba(216,162,78,0.08) 42%, rgba(9,8,7,0.56) 100%);"></div>${motes}`;
+      }
+    }
+    window.addEventListener('pointermove', (e) => {
+      if (state.light !== 'follow') return;
+      renderBeam((e.clientX / window.innerWidth) * 100, (e.clientY / window.innerHeight) * 100);
+    }, { passive: true });
+
+    // Toolbars
+    function renderToolbars() {
+      const cats = [['all','전체 서류'],['police','항구 경찰서'],['characters','등장인물'],['geography','웨스트 지리'],['occult','초능력·종족'],['history','용어·역사']];
+      document.getElementById('category-tabs').innerHTML = cats.map(([id,label]) =>
+        `<button type="button" class="tab-btn ${state.category===id?'active':''}" data-cat="${id}">${label}</button>`
+      ).join('');
+      document.querySelectorAll('[data-section]').forEach(sec => {
+        const k = sec.getAttribute('data-section');
+        sec.style.display = (state.category === 'all' || state.category === k) ? '' : 'none';
+      });
+      document.getElementById('lighting-tabs').innerHTML = Object.entries(LIGHT_LABELS).map(([id,label]) =>
+        `<button type="button" class="tab-btn ${state.light===id?'active-amber':''}" data-light="${id}">${label}</button>`
+      ).join('');
+      document.getElementById('hero-cycle-light').textContent = '조명 전환 · ' + LIGHT_LABELS[state.light];
+    }
+
+    // Precincts
+    function renderPrecincts() {
+      document.getElementById('precinct-tabs').innerHTML = PRECINCTS.map(p =>
+        `<button type="button" data-precinct="${p.id}" style="min-height:36px;padding:6px 13px;font-size:12px;font-weight:600;${state.precinct===p.id?'background:#1c1917;color:#f5f0e6;':'background:rgba(120,108,92,0.18);color:#44403c;'}">${p.name}</button>`
+      ).join('');
+      const p = PRECINCTS.find(x => x.id === state.precinct) || PRECINCTS[0];
+      document.getElementById('precinct-detail').innerHTML = `
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:baseline;">
+          <h3 class="serif" style="font-size:22px;color:#141210;">${esc(p.name)}</h3>
+          <span class="mono" style="font-size:12px;color:#6d6356;">${esc(p.code)} · ${esc(p.alias)}</span>
+        </div>
+        <p style="font-size:12px;color:#574e44;margin-top:6px;">관할 권역: ${esc(p.jurisdiction)}</p>
+        <p style="font-size:15px;line-height:1.8;color:#2b251e;margin-top:14px;">${esc(p.summary)}</p>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px dashed rgba(110,96,76,0.45);">
+          <p style="font-size:12px;font-weight:600;color:#574e44;">현장 전달 메모</p>
+          <p class="serif" style="font-size:14px;color:#2b251e;margin-top:6px;">“${esc(p.note)}”</p>
+        </div>`;
+    }
+
+    // Districts & Map
+    function renderDistricts() {
+      document.getElementById('district-tabs').innerHTML = DISTRICTS.map(d =>
+        `<button type="button" data-district="${d.id}" style="min-height:48px;padding:8px 12px;text-align:left;border:1px solid ${state.district===d.id?'rgba(232,199,130,0.85)':'rgba(120,108,92,0.45)'};background:${state.district===d.id?'#2a241c':'#1a1714'};color:${state.district===d.id?'#fef3c7':'#d6cfc2'};">
+          <span class="mono" style="display:block;font-size:11px;opacity:.75;">${d.code}</span>
+          <span style="display:block;font-size:13px;font-weight:600;margin-top:2px;">${d.name}</span>
+        </button>`
+      ).join('');
+      const d = DISTRICTS.find(x => x.id === state.district) || DISTRICTS[2];
+      document.getElementById('district-detail').innerHTML = `
+        <span class="pin-brass pin-center" aria-hidden="true"></span>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line-paper);padding-bottom:10px;margin-bottom:14px;font-size:12px;color:#574e44;">
+          <span class="mono" style="color:#1e1b18;font-weight:500;">${d.code}</span>
+          <span>${esc(d.landscape)}</span>
+        </div>
+        <h3 class="serif" style="font-size:24px;color:#141210;">${esc(d.name)}</h3>
+        <p style="font-size:12px;color:#574e44;margin-top:6px;">${d.keywords.map(esc).join(' · ')}</p>
+        <p style="font-size:15px;line-height:1.82;color:#2b251e;margin-top:16px;">${esc(d.description)}</p>
+        <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line-paper);">
+          <p style="font-size:12px;font-weight:600;color:#574e44;">순찰 경관의 한마디</p>
+          <p class="serif" style="font-size:14px;color:#2b251e;margin-top:6px;">“${esc(d.memo)}”</p>
+        </div>
+        <p style="margin-top:18px;padding-top:12px;border-top:1px dashed rgba(110,96,76,0.4);font-size:12px;color:#574e44;">치안 메모 · ${esc(d.patrol)}</p>`;
+
+      ['rural','town','city'].forEach(id => {
+        const g = document.getElementById('map-' + id);
+        const path = g.querySelector('path');
+        const sel = state.district === id;
+        const fills = { rural: sel?'rgba(130,152,108,0.38)':'rgba(92,106,78,0.2)', town: sel?'rgba(204,158,86,0.34)':'rgba(148,118,74,0.18)', city: sel?'rgba(214,162,92,0.34)':'rgba(130,118,104,0.2)' };
+        path.setAttribute('fill', fills[id]);
+        path.setAttribute('stroke', sel ? '#e5bc6f' : 'rgba(202,190,164,0.35)');
+        path.setAttribute('stroke-width', sel ? '2' : '1');
+      });
+    }
+
+    // Secret Toggle Sync
+    function renderOccultAndSecretButtons() {
+      const topBtn = document.getElementById('toggle-secret-top');
+      topBtn.textContent = state.reveal ? '비밀 기록 다시 숨기기' : '비밀 기록 열람';
+      topBtn.classList.toggle('active', state.reveal);
+
+      const occBtn = document.getElementById('toggle-secret-occult');
+      occBtn.textContent = state.reveal ? '공식 시민 인식으로 보기' : '내부 비공식 기록 확인';
+      occBtn.classList.toggle('active', state.reveal);
+
+      document.getElementById('occult-stamp').textContent = state.reveal ? '열람 중 · 비공식' : '일반 열람본';
+      document.getElementById('occult-label').textContent = state.reveal ? '가려진 추신 (복원됨)' : '가려진 추신 (클릭하여 확인)';
+
+      const blurBtn = document.getElementById('occult-blur-btn');
+      blurBtn.classList.toggle('redacted-blur', !state.reveal);
+      blurBtn.style.color = state.reveal ? '#fef3c7' : '#a8a29e';
+
+      const tail = document.getElementById('occult-species-tail');
+      tail.classList.toggle('redacted-blur', !state.reveal);
+      tail.style.color = state.reveal ? '#fde68a' : '#a8a29e';
+    }
+
+    // Characters
+    const FACTIONS = [['all','전체 인물'],['police','경찰서'],['squad','수사반'],['boss','보스'],['hospital','병원'],['church','천주교'],['resident','주민']];
+    function getCharCount(id) {
+      if (id === 'all') return CHARACTERS.length;
+      if (id === 'squad') return CHARACTERS.filter(c => c.isSquad).length;
+      return CHARACTERS.filter(c => c.faction === id).length;
+    }
+    function renderCharacters() {
+      document.getElementById('faction-tabs').innerHTML = FACTIONS.map(([id,label]) =>
+        `<button type="button" class="tab-btn ${state.faction===id?'active':''}" data-faction="${id}">${label} <span class="mono" style="font-size:11px;opacity:.65;margin-left:3px;">${getCharCount(id)}</span></button>`
+      ).join('');
+      const q = state.search.trim().toLowerCase();
+      const list = CHARACTERS.filter(c => {
+        const ok = state.faction === 'all' ? true : state.faction === 'squad' ? !!c.isSquad : c.faction === state.faction;
+        if (!ok) return false;
+        if (!q) return true;
+        const ab = (c.abilitySecret && !state.reveal) ? '' : (c.ability || '');
+        const alt = c.alterEgo ? `${c.alterEgo.name} ${c.alterEgo.personality} ${c.alterEgo.quote}` : '';
+        const sp = state.reveal ? c.species : (c.pubSpecies || c.species);
+        const rl = state.reveal ? c.role : (c.pubRole || c.role);
+        return [c.name, c.factionLabel, rl, c.personality, c.quote, sp, ab, c.specialty||'', alt].join(' ').toLowerCase().includes(q);
+      });
+      const grid = document.getElementById('char-grid');
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;border:1px solid rgba(120,108,92,0.4);padding:42px;text-align:center;color:#d6cfc2;">검색 조건에 맞는 인물 기록이 없습니다.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(c => {
+        const isDark = c.tone === 'carbon';
+        const cls = isDark ? 'paper-carbon' : c.tone === 'aged' ? 'paper-memo' : 'paper-cream';
+        const sp = (state.reveal || !c.pubSpecies) ? c.species : c.pubSpecies;
+        const rl = (state.reveal || !c.pubRole) ? c.role : c.pubRole;
+        return `<article class="${cls} char-card">
+          <span class="${isDark?'pin-silver':'pin-brass'} pin-center" aria-hidden="true"></span>
+          <div style="padding-top:8px;">
+            <div style="display:flex;justify-content:space-between;font-size:11px;padding-bottom:8px;margin-bottom:12px;border-bottom:1px solid ${isDark?'rgba(120,108,92,0.3)':'var(--line-paper)'};color:${isDark?'#a8a29e':'#574e44'};">
+              <span class="mono">${c.code}</span><span>${esc(c.factionLabel)}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;">
+              <div>
+                <h3 class="serif" style="font-size:20px;font-weight:700;">${esc(c.name)}</h3>
+                <p style="font-size:12px;margin-top:3px;color:${isDark?'#d6cfc2':'#44403c'};">${esc(rl)}</p>
+                <p style="font-size:11px;margin-top:2px;color:${isDark?'#a8a29e':'#6d6356'};">${esc(c.gender)} · ${esc(sp)} · ${esc(c.age)}</p>
+              </div>
+              <div class="monogram">${esc(c.mono)}</div>
+            </div>
+            <p class="quote-clamp" style="color:${isDark?'#fef3c7':'#2b251e'};">“${esc(c.quote)}”</p>
+            <p style="font-size:12px;margin-top:10px;color:${isDark?'#a8a29e':'#574e44'};">성격 · ${esc(c.personality)}</p>
+            ${c.alterEgo ? `<p style="font-size:11px;font-weight:600;margin-top:6px;color:#44403c;">동봉 기록 · 이중인격 ‘${esc(c.alterEgo.name)}’ 수록</p>` : ''}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:10px;border-top:1px solid ${isDark?'rgba(120,108,92,0.3)':'var(--line-paper)'};">
+            <button type="button" data-open-char="${c.id}" style="font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:4px;color:${isDark?'#fde68a':'#1c1917'};">인물 기록 열람</button>
+            ${c.secret ? `<button type="button" data-toggle-secret style="font-size:11px;font-weight:600;color:${state.reveal?'#9e3528':'#6d6356'};">${state.reveal?'비밀 열람 중':'일부 비밀 처리'}</button>` : ''}
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    // Glossary & History
+    function renderGlossaryAndHistory() {
+      document.getElementById('glossary-list').innerHTML = GLOSSARY.map((g, i) =>
+        `<div style="padding:14px 0;${i?'border-top:1px solid var(--line-paper);':''}">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <dt class="serif" style="font-size:16px;font-weight:700;">${esc(g.term)}</dt>
+            <span class="mono" style="font-size:11px;color:#6d6356;">${esc(g.reading)}</span>
+          </div>
+          <dd style="font-size:14px;margin-top:6px;color:#2b251e;">${esc(g.def)}</dd>
+          <p style="font-size:12px;margin-top:4px;color:#574e44;">${esc(g.note)}</p>
+        </div>`
+      ).join('');
+      document.getElementById('history-list').innerHTML = HISTORY.map(h =>
+        `<article class="timeline-row">
+          <div><span class="mono" style="display:block;font-size:20px;color:rgba(253,230,138,0.9);">${h.step}</span><span style="font-size:12px;color:#a8a29e;">${esc(h.period)}</span></div>
+          <div>
+            <h3 class="serif" style="font-size:18px;color:#f5f0e6;">${esc(h.title)}</h3>
+            <p style="font-size:14.5px;color:#d6cfc2;margin-top:6px;">${esc(h.desc)}</p>
+            <p style="font-size:12px;color:#a8a29e;margin-top:6px;">→ ${esc(h.next)}</p>
+          </div>
+        </article>`
+      ).join('');
+    }
+
+    // Memos
+    function renderMemos() {
+      document.getElementById('reset-memos-btn').style.display = state.memos.some(m => m.user) ? '' : 'none';
+      document.getElementById('memo-grid').innerHTML = state.memos.map(m => {
+        const isDark = m.tone === 'slate';
+        const cls = isDark ? 'paper-carbon' : m.tone === 'aged' ? 'paper-memo' : 'paper-cream';
+        return `<article class="${cls}" style="padding:22px 20px 18px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(${m.rot}deg);">
+          <span class="${isDark?'pin-silver':'pin-brass'} pin-center" aria-hidden="true"></span>
+          <div style="padding-top:6px;">
+            <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px;color:${isDark?'#a8a29e':'#6d6356'};">
+              <span>${esc(m.section)}</span>
+              ${m.user ? `<button type="button" data-del-memo="${m.id}" style="color:${isDark?'#fde68a':'#9e3528'};">삭제</button>` : ''}
+            </div>
+            <h3 class="serif" style="font-size:15.5px;font-weight:700;">${esc(m.title)}</h3>
+            <p style="font-size:13.5px;margin-top:8px;line-height:1.68;color:${isDark?'#d6cfc2':'#2b251e'};">${esc(m.body)}</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:16px;padding-top:8px;font-size:11px;border-top:1px solid ${isDark?'rgba(120,108,92,0.3)':'var(--line-paper)'};color:${isDark?'#a8a29e':'#574e44'};">
+            <strong>${esc(m.author)}</strong><span>${esc(m.time)}</span>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    // Dossier Modal
+    function renderDossierModal() {
+      const wrap = document.getElementById('dossier-modal');
+      if (!state.dossierId) { wrap.hidden = true; return; }
+      const idx = DOSSIERS.findIndex(d => d.id === state.dossierId);
+      const d = DOSSIERS[idx];
+      wrap.hidden = false;
+      document.getElementById('dossier-modal-content').innerHTML = `
+        <span class="pin-brass pin-left" aria-hidden="true"></span><span class="pin-brass pin-right" aria-hidden="true"></span>
+        <div style="display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line-paper);padding-bottom:14px;margin-bottom:18px;">
+          <div>
+            <p class="mono" style="font-size:12px;color:#574e44;">${d.num} · ${esc(d.cat)} · ${esc(d.date)}</p>
+            <h2 class="serif" style="font-size:24px;margin-top:4px;color:#141210;">${esc(d.title)}</h2>
+            <p style="font-size:13px;color:#574e44;margin-top:4px;">${esc(d.sub)}</p>
+          </div>
+          <button type="button" id="close-dossier-btn" style="border:1px solid var(--line-paper);width:38px;height:38px;flex-shrink:0;">✕</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:20px;">
+          <span class="stamp">${esc(d.stamp)}</span>
+          <span class="mono" style="font-size:12px;color:#574e44;">0${idx+1} / 0${DOSSIERS.length}</span>
+        </div>
+        <div style="display:grid;gap:14px;font-size:15px;line-height:1.85;color:#2b251e;">
+          ${d.paras.map(p => `<p>${esc(p)}</p>`).join('')}
+        </div>
+        <div class="paper-memo" style="margin-top:24px;padding:16px;">
+          <p style="font-size:12px;font-weight:600;color:#574e44;">사무실 여백 메모</p>
+          <p class="serif" style="font-size:14px;margin-top:4px;">${esc(d.memo)}</p>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:24px;padding-top:16px;border-top:1px solid var(--line-paper);">
+          <button type="button" class="btn-outline-dark" id="prev-dossier">← 이전 서류</button>
+          <button type="button" class="btn-dark" id="close-dossier-btn2">게시판으로 돌아가기</button>
+          <button type="button" class="btn-outline-dark" id="next-dossier">다음 서류 →</button>
+        </div>`;
+      document.getElementById('close-dossier-btn').onclick = document.getElementById('close-dossier-btn2').onclick = () => { state.dossierId = null; renderDossierModal(); };
+      document.getElementById('prev-dossier').onclick = () => { state.dossierId = DOSSIERS[(idx-1+DOSSIERS.length)%DOSSIERS.length].id; renderDossierModal(); };
+      document.getElementById('next-dossier').onclick = () => { state.dossierId = DOSSIERS[(idx+1)%DOSSIERS.length].id; renderDossierModal(); };
+    }
+
+    // Character Modal
+    function renderCharModal() {
+      const wrap = document.getElementById('char-modal');
+      if (!state.charId) { wrap.hidden = true; return; }
+      const idx = CHARACTERS.findIndex(c => c.id === state.charId);
+      const c = CHARACTERS[idx];
+      const alt = !!(c.alterEgo && state.persona === 'alter');
+      const isDark = alt || c.tone === 'carbon';
+      const box = document.getElementById('char-modal-content');
+      box.className = 'modal-box ' + (isDark ? 'paper-carbon' : c.tone === 'aged' ? 'paper-memo' : 'paper-cream');
+      wrap.hidden = false;
+
+      const sp = (state.reveal || !c.pubSpecies) ? c.species : c.pubSpecies;
+      const rl = (state.reveal || !c.pubRole) ? c.role : c.pubRole;
+      const dis = (state.reveal || !c.pubDislikes) ? c.dislikes : c.pubDislikes;
+
+      let bodyHtml = '';
+      if (alt) {
+        const j = c.alterEgo;
+        bodyHtml = `
+          <blockquote style="border-top:1px solid rgba(120,108,92,0.35);border-bottom:1px solid rgba(120,108,92,0.35);padding:16px 0;margin-bottom:20px;">
+            <p class="serif" style="font-size:17px;color:#fef3c7;">“${esc(j.quote)}”</p>
+            <footer style="font-size:12px;color:#a8a29e;margin-top:6px;">말투 메모 · ${esc(j.note)}</footer>
+          </blockquote>
+          <dl>
+            <div class="dl-row"><dt>소속</dt><dd>크라운(${c.code})의 이중인격</dd></div>
+            <div class="dl-row"><dt>성격</dt><dd>${esc(j.personality)}</dd></div>
+            <div class="dl-row"><dt style="color:rgba(253,230,138,0.85);">특징</dt><dd>${j.traits.map(esc).join(' · ')}</dd></div>
+            <div class="dl-row"><dt>역할</dt><dd>${esc(j.roleSummary)}</dd></div>
+            <div class="dl-row"><dt>배경</dt><dd>${esc(j.bg)}</dd></div>
+          </dl>`;
+      } else {
+        bodyHtml = `
+          <blockquote style="border-top:1px solid ${isDark?'rgba(120,108,92,0.35)':'var(--line-paper)'};border-bottom:1px solid ${isDark?'rgba(120,108,92,0.35)':'var(--line-paper)'};padding:16px 0;margin-bottom:20px;">
+            <p class="serif" style="font-size:17px;color:${isDark?'#fef3c7':'#141210'};">“${esc(c.quote)}”</p>
+            ${c.extraQuote ? `<p class="serif" style="font-size:15px;margin-top:8px;">“${esc(c.extraQuote)}”</p>` : ''}
+            <footer style="font-size:12px;color:${isDark?'#a8a29e':'#574e44'};margin-top:6px;">말투 메모 · ${esc(c.note)}</footer>
+          </blockquote>
+          <dl>
+            ${c.pubSpecies ? `<div class="dl-row"><dt>종족 상세</dt><dd>${state.reveal ? `<strong>${esc(c.species)}</strong>` : `<button type="button" class="secret-chip" data-toggle-secret>열람 제한 (천사·악마 연관 · 클릭하여 확인)</button>`}</dd></div>` : ''}
+            <div class="dl-row"><dt>신체</dt><dd>${esc(c.body)}</dd></div>
+            <div class="dl-row"><dt>복장</dt><dd>${esc(c.outfit)}</dd></div>
+            <div class="dl-row"><dt>성격</dt><dd>${esc(c.personality)}</dd></div>
+            ${c.roleSummary ? `<div class="dl-row"><dt>역할</dt><dd>${esc(c.roleSummary)}</dd></div>` : ''}
+            ${c.traits ? `<div class="dl-row"><dt>특징</dt><dd>${c.traits.map(esc).join(' · ')}</dd></div>` : ''}
+            ${c.ability ? `<div class="dl-row"><dt>초능력</dt><dd>${(c.abilitySecret && !state.reveal) ? `<button type="button" class="secret-box" data-toggle-secret><span class="mono" style="display:block;font-size:11px;color:#fde68a;">비밀 처리됨 · 클릭하여 열람</span><span class="redacted-blur" style="display:block;margin-top:4px;font-size:12px;">${esc(c.ability)}</span></button>` : esc(c.ability)}</dd></div>` : ''}
+            ${c.specialty ? `<div class="dl-row"><dt>특기</dt><dd>${esc(c.specialty)}</dd></div>` : ''}
+            ${c.bg ? `<div class="dl-row"><dt>배경</dt><dd>${esc(c.bg)}</dd></div>` : ''}
+            ${c.likes ? `<div class="dl-row"><dt>선호</dt><dd>${esc(c.likes)}</dd></div>` : ''}
+            ${dis ? `<div class="dl-row"><dt>불호</dt><dd>${(c.pubDislikes && !state.reveal) ? `<button type="button" data-toggle-secret style="text-decoration:underline;text-decoration-style:dashed;">${esc(dis)}</button>` : esc(dis)}</dd></div>` : ''}
+            ${c.values ? `<div class="dl-row"><dt>가치관</dt><dd>${esc(c.values)}</dd></div>` : ''}
+            ${c.relations ? `<div class="dl-row"><dt>관계</dt><dd style="display:grid;gap:6px;">${c.relations.map(r => `<div><strong>${esc(r.t)}</strong> → ${(r.secret && !state.reveal) ? `<button type="button" class="secret-chip" data-toggle-secret>열람 제한 (클릭하여 확인)</button>` : esc(r.n)}</div>`).join('')}</dd></div>` : ''}
+          </dl>`;
+      }
+
+      box.innerHTML = `
+        <span class="${isDark?'pin-silver':'pin-brass'} pin-left" aria-hidden="true"></span>
+        <span class="${isDark?'pin-silver':'pin-right'} pin-right" aria-hidden="true"></span>
+        <div style="display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid ${isDark?'rgba(120,108,92,0.35)':'var(--line-paper)'};padding-bottom:16px;margin-bottom:18px;">
+          <div>
+            <p class="mono" style="font-size:12px;color:${isDark?'#a8a29e':'#574e44'};">${c.code} · ${alt?'경찰서 · 동봉된 이중인격 기록':esc(c.factionLabel)}</p>
+            <h2 class="serif" style="font-size:28px;margin-top:4px;">${alt?esc(c.alterEgo.name):esc(c.name)}</h2>
+            <p style="font-size:13.5px;color:${isDark?'#d6cfc2':'#44403c'};margin-top:4px;">${alt?`${esc(c.alterEgo.gender)} · ${esc(c.alterEgo.species)} · ${esc(c.alterEgo.age)} · ${esc(c.alterEgo.role)}`:`${esc(c.gender)} · ${esc(sp)} · ${esc(c.age)} · ${esc(rl)}`}</p>
+          </div>
+          <button type="button" id="close-char-btn" style="border:1px solid rgba(120,108,92,0.5);width:38px;height:38px;flex-shrink:0;">✕</button>
+        </div>
+        ${c.alterEgo ? `<div style="display:flex;gap:4px;padding:4px;margin-bottom:18px;background:${isDark?'#161412':'rgba(120,108,92,0.22)'};">
+          <button type="button" id="persona-main" style="flex:1;min-height:38px;font-size:12px;font-weight:600;${!alt?'background:#1c1917;color:#fff;':'color:#574e44;'}">본 인격 · ${esc(c.name)}</button>
+          <button type="button" id="persona-alter" style="flex:1;min-height:38px;font-size:12px;font-weight:600;${alt?'background:#fde68a;color:#141210;':'color:#574e44;'}">이중인격 · ${esc(c.alterEgo.name)}</button>
+        </div>` : ''}
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+          <span class="${isDark?'stamp-dark':'stamp'}">${alt?'이중인격':esc(c.stamp)}</span>
+          <div style="display:flex;gap:10px;align-items:center;">
+            ${(!alt && c.secret) ? `<button type="button" data-toggle-secret style="min-height:34px;padding:5px 12px;font-size:12px;font-weight:600;border:1px solid ${state.reveal?'#9e3528':'#574e44'};background:${state.reveal?'#9e3528':'transparent'};color:${state.reveal?'#fff':'#1c1917'};">${state.reveal?'비밀 기록 다시 숨기기':'비밀 처리 열람하기'}</button>` : ''}
+            <span class="mono" style="font-size:12px;color:${isDark?'#a8a29e':'#574e44'};">${String(idx+1).padStart(2,'0')} / ${String(CHARACTERS.length).padStart(2,'0')}</span>
+          </div>
+        </div>
+        ${bodyHtml}
+        <div style="display:flex;justify-content:space-between;margin-top:24px;padding-top:16px;border-top:1px solid ${isDark?'rgba(120,108,92,0.35)':'var(--line-paper)'};">
+          <button type="button" id="prev-char" class="${isDark?'btn-outline-light':'btn-outline-dark'}">← 이전 인물</button>
+          <button type="button" id="close-char-btn2" class="${isDark?'btn-primary':'btn-dark'}">목록으로 돌아가기</button>
+          <button type="button" id="next-char" class="${isDark?'btn-outline-light':'btn-outline-dark'}">다음 인물 →</button>
+        </div>`;
+
+      document.getElementById('close-char-btn').onclick = document.getElementById('close-char-btn2').onclick = () => { state.charId = null; renderCharModal(); };
+      document.getElementById('prev-char').onclick = () => { state.charId = CHARACTERS[(idx-1+CHARACTERS.length)%CHARACTERS.length].id; state.persona = 'main'; renderCharModal(); };
+      document.getElementById('next-char').onclick = () => { state.charId = CHARACTERS[(idx+1)%CHARACTERS.length].id; state.persona = 'main'; renderCharModal(); };
+      if (c.alterEgo) {
+        document.getElementById('persona-main').onclick = () => { state.persona = 'main'; renderCharModal(); };
+        document.getElementById('persona-alter').onclick = () => { state.persona = 'alter'; renderCharModal(); };
+      }
+    }
+
+    function toggleReveal() {
+      state.reveal = !state.reveal;
+      renderOccultAndSecretButtons();
+      renderCharacters();
+      if (state.charId) renderCharModal();
+    }
+
+    function renderAll() {
+      renderBeam();
+      renderToolbars();
+      renderPrecincts();
+      renderDistricts();
+      renderOccultAndSecretButtons();
+      renderCharacters();
+      renderGlossaryAndHistory();
+      renderMemos();
+    }
+
+    // Event delegation
+    document.addEventListener('click', (e) => {
+      const cat = e.target.closest('[data-cat]');
+      if (cat) { state.category = cat.dataset.cat; renderToolbars(); }
+      const light = e.target.closest('[data-light]');
+      if (light) { state.light = light.dataset.light; renderBeam(); renderToolbars(); }
+      const prec = e.target.closest('[data-precinct]');
+      if (prec) { state.precinct = prec.dataset.precinct; renderPrecincts(); }
+      const dist = e.target.closest('[data-district]');
+      if (dist) { state.district = dist.dataset.district; renderDistricts(); }
+      const fac = e.target.closest('[data-faction]');
+      if (fac) { state.faction = fac.dataset.faction; renderCharacters(); }
+      const dos = e.target.closest('[data-open-dossier]');
+      if (dos) { state.dossierId = dos.dataset.openDossier; renderDossierModal(); }
+      const ch = e.target.closest('[data-open-char]');
+      if (ch) { state.charId = ch.dataset.openChar; state.persona = 'main'; renderCharModal(); }
+      if (e.target.closest('[data-toggle-secret]')) { toggleReveal(); }
+      const del = e.target.closest('[data-del-memo]');
+      if (del) { state.memos = state.memos.filter(m => m.id !== del.dataset.delMemo); saveMemos(); renderMemos(); }
+    });
+
+    ['rural','town','city'].forEach(id => {
+      document.getElementById('map-' + id).addEventListener('click', () => { state.district = id; renderDistricts(); });
+    });
+    document.getElementById('char-search').addEventListener('input', (e) => { state.search = e.target.value; renderCharacters(); });
+    document.getElementById('toggle-secret-top').onclick = toggleReveal;
+    document.getElementById('toggle-secret-occult').onclick = toggleReveal;
+    document.getElementById('occult-blur-btn').onclick = toggleReveal;
+    document.getElementById('hero-open-dossier').onclick = () => { state.dossierId = DOSSIERS[0].id; renderDossierModal(); };
+    document.getElementById('hero-cycle-light').onclick = () => {
+      const order = ['headlight','follow','office'];
+      state.light = order[(order.indexOf(state.light)+1)%order.length];
+      renderBeam(); renderToolbars();
+    };
+    document.getElementById('reset-memos-btn').onclick = () => { state.memos = SEED_MEMOS.slice(); saveMemos(); renderMemos(); };
+
+    // Memo modal controls
+    const memoModal = document.getElementById('memo-modal');
+    const openMemo = () => { memoModal.hidden = false; };
+    const closeMemo = () => { memoModal.hidden = true; };
+    document.getElementById('open-memo-btn').onclick = openMemo;
+    document.getElementById('open-memo-btn-2').onclick = openMemo;
+    document.getElementById('open-memo-btn-3').onclick = openMemo;
+    document.getElementById('close-memo-btn').onclick = closeMemo;
+    document.getElementById('cancel-memo-btn').onclick = closeMemo;
+
+    document.getElementById('memo-tone-btns').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-tone]');
+      if (!btn) return;
+      state.memoTone = btn.dataset.tone;
+      document.querySelectorAll('#memo-tone-btns [data-tone]').forEach(b => {
+        const active = b.dataset.tone === state.memoTone;
+        b.style.background = active ? '#1c1917' : 'transparent';
+        b.style.color = active ? '#fff' : '#292524';
+      });
+    });
+
+    document.getElementById('memo-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('m-title').value.trim();
+      const body = document.getElementById('m-body').value.trim();
+      if (!title || !body) return;
+      const author = document.getElementById('m-author').value.trim() || '야간 당직자';
+      const section = document.getElementById('m-section').value.trim() || '본서 사무실';
+      const now = new Date();
+      const time = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} 작성`;
+      const rots = [-0.9, 0.7, -0.5, 0.9, -0.6];
+      state.memos.unshift({ id:'user-'+Date.now(), title, body, author, section, time, tone:state.memoTone, rot:rots[state.memos.length%rots.length], user:true });
+      saveMemos();
+      renderMemos();
+      e.target.reset();
+      document.getElementById('m-section').value = '강력계 1팀';
+      closeMemo();
+    });
+
+    // Backdrop & Escape close
+    ['dossier-modal','char-modal','memo-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) {
+          if (id === 'dossier-modal') { state.dossierId = null; renderDossierModal(); }
+          if (id === 'char-modal') { state.charId = null; renderCharModal(); }
+          if (id === 'memo-modal') closeMemo();
+        }
+      });
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        state.dossierId = null; renderDossierModal();
+        state.charId = null; renderCharModal();
+        closeMemo();
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
